@@ -1,0 +1,41 @@
+# Test Case 5: Complex Scenario
+# This test case tests a complex scenario with multiple users and meetings
+
+# Register multiple users
+register Alice alice123
+register Bob bob123
+register Charlie charlie123
+register Diana diana123
+
+# Alice adds meetings with Bob and Charlie
+add Alice alice123 Bob "2024-03-20 09:00" "2024-03-20 10:00" DailyStandup
+add Alice alice123 Charlie "2024-03-20 11:00" "2024-03-20 12:00" DesignReview
+add Alice alice123 Bob "2024-03-20 14:00" "2024-03-20 15:00" CodeReview
+
+# Bob adds meetings
+add Bob bob123 Charlie "2024-03-21 09:00" "2024-03-21 10:00" Planning
+add Bob bob123 Diana "2024-03-21 14:00" "2024-03-21 15:00" Demo
+
+# Charlie adds meetings
+add Charlie charlie123 Diana "2024-03-22 10:00" "2024-03-22 11:00" Testing
+
+# Query Alice's meetings (should show 3)
+query Alice alice123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Query Bob's meetings (should show 4: 2 initiated, 2 scheduled)
+query Bob bob123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Query Charlie's meetings (should show 3)
+query Charlie charlie123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Query Diana's meetings (should show 2)
+query Diana diana123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Delete one of Alice's meetings
+delete Alice alice123 DailyStandup
+
+# Query Alice's meetings again (should show 2)
+query Alice alice123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Verify Bob's schedule is also updated (DailyStandup should be gone)
+query Bob bob123 "2024-03-19 00:00" "2024-03-23 23:59"

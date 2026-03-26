@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>readme.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E8%AE%AE%E7%A8%8B%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F---%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A">议程管理系统 - 实验报告</h1>
+<h2 id="%E5%AD%A6%E7%94%9F%E4%BF%A1%E6%81%AF">学生信息</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>姓名</td>
+<td>[韦颖乐]</td>
+</tr>
+<tr>
+<td>学号</td>
+<td>[23336240]</td>
+</tr>
+<tr>
+<td>邮箱</td>
+<td>[1159832349@qq.com]</td>
+</tr>
+</tbody>
+</table>
+<h2 id="%E8%AF%BE%E7%A8%8B%E4%BF%A1%E6%81%AF">课程信息</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>课程</td>
+<td>编译原理</td>
+</tr>
+<tr>
+<td>作业</td>
+<td>实验二 - 议程管理系统 (Agenda)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="%E7%9B%AE%E5%BD%95">目录</h2>
+<ol>
+<li><a href="#1-%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%BF%B0">项目概述</a></li>
+<li><a href="#2-%E5%AE%9E%E7%8E%B0%E6%80%BB%E7%BB%93">实现总结</a></li>
+<li><a href="#3-%E6%8A%80%E6%9C%AF%E4%BA%AE%E7%82%B9">技术亮点</a></li>
+<li><a href="#4-%E9%81%87%E5%88%B0%E7%9A%84%E6%8C%91%E6%88%98%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88">遇到的挑战与解决方案</a></li>
+<li><a href="#5-%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E8%AF%81">测试与验证</a></li>
+<li><a href="#6-%E5%AD%A6%E4%B9%A0%E6%94%B6%E8%8E%B7">学习收获</a></li>
+<li><a href="#7-%E6%9C%AA%E6%9D%A5%E6%94%B9%E8%BF%9B%E6%96%B9%E5%90%91">未来改进方向</a></li>
+<li><a href="#8-%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">参考文献</a></li>
+</ol>
+<hr>
+<h2 id="1-%E9%A1%B9%E7%9B%AE%E6%A6%82%E8%BF%B0">1. 项目概述</h2>
+<p>这是编译原理课程的第二次实验作业。任务是用 Java 语言实现一个议程（会议管理）系统，要求严格遵循面向对象程序设计原则。</p>
+<p><strong>主要需求：</strong></p>
+<ul>
+<li>Java 语言（JDK 1.5 或以上）</li>
+<li>双层架构（表示层与业务逻辑层分离）</li>
+<li>命令行交互界面</li>
+<li>多种设计模式和面向对象特性的应用</li>
+</ul>
+<hr>
+<h2 id="2-%E5%AE%9E%E7%8E%B0%E6%80%BB%E7%BB%93">2. 实现总结</h2>
+<p>系统包含以下主要组件：</p>
+<h3 id="%E6%A0%B8%E5%BF%83%E7%B1%BB">核心类</h3>
+<table>
+<thead>
+<tr>
+<th>类名</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AgendaApp</code></td>
+<td>表示层，负责命令解析和输入输出</td>
+</tr>
+<tr>
+<td><code>AgendaService</code></td>
+<td>业务逻辑层，使用单例模式</td>
+</tr>
+<tr>
+<td><code>User</code></td>
+<td>代表已注册的用户</td>
+</tr>
+<tr>
+<td><code>Meeting</code></td>
+<td>代表用户之间的会议</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">异常处理</h3>
+<pre class="hljs"><code><div>AgendaException（基类）
+├── UserExistsException      （用户已存在异常）
+├── UserNotFoundException     （用户未找到异常）
+├── PasswordIncorrectException（密码错误异常）
+├── MeetingOverlapException  （会议时间冲突异常）
+└── InvalidMeetingException  （无效会议异常）
+</div></code></pre>
+<h3 id="%E5%B7%B2%E5%AE%9E%E7%8E%B0%E7%9A%84%E5%8A%9F%E8%83%BD">已实现的功能</h3>
+<ul>
+<li>✅ 带重复检测的用户注册</li>
+<li>✅ 带时间重叠检测的会议创建</li>
+<li>✅ 按时间区间查询会议</li>
+<li>✅ 删除单个会议</li>
+<li>✅ 批量清除会议</li>
+<li>✅ 从文件执行批量命令</li>
+</ul>
+<hr>
+<h2 id="3-%E6%8A%80%E6%9C%AF%E4%BA%AE%E7%82%B9">3. 技术亮点</h2>
+<h3 id="a-%E4%BD%BF%E7%94%A8%E7%9A%84%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F">a) 使用的设计模式</h3>
+<ul>
+<li><strong>单例模式</strong>：AgendaService 确保单实例运行</li>
+<li><strong>关注点分离</strong>：清晰的层次划分</li>
+</ul>
+<h3 id="b-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%89%B9%E6%80%A7">b) 面向对象特性</h3>
+<ul>
+<li><strong>封装</strong>：私有字段配合公共访问方法</li>
+<li><strong>继承</strong>：异常类层次结构</li>
+<li><strong>多态</strong>：Meeting 类实现 Comparable 接口</li>
+<li><strong>抽象</strong>：层之间清晰的接口设计</li>
+</ul>
+<h3 id="c-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">c) 异常处理</h3>
+<ul>
+<li>自定义异常层次结构处理特定错误条件</li>
+<li>可恢复错误使用受检异常</li>
+<li>为用户提供清晰的错误信息</li>
+</ul>
+<h3 id="d-%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F">d) 代码质量</h3>
+<ul>
+<li>所有公共方法都有 Javadoc 注释</li>
+<li>遵循一致的命名约定（Sun/Oracle Java 编码规范）</li>
+<li>合理的包组织（agenda.exception）</li>
+</ul>
+<hr>
+<h2 id="4-%E9%81%87%E5%88%B0%E7%9A%84%E6%8C%91%E6%88%98%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88">4. 遇到的挑战与解决方案</h2>
+<table>
+<thead>
+<tr>
+<th>挑战</th>
+<th>问题描述</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会议重叠检测</td>
+<td>如何高效检测两个会议是否在时间上重叠</td>
+<td>在 Meeting 类中实现 <code>overlapsWith()</code> 方法</td>
+</tr>
+<tr>
+<td>保持一致性</td>
+<td>删除会议时，必须从两个用户处都移除</td>
+<td>AgendaService 在删除时更新两个参与者的会议列表</td>
+</tr>
+<tr>
+<td>日期解析</td>
+<td>处理各种日期格式和无效输入</td>
+<td>使用 <code>SimpleDateFormat</code> 并设置 <code>lenient=false</code></td>
+</tr>
+<tr>
+<td>命令行解析</td>
+<td>解析参数数量可变的命令</td>
+<td>使用空白字符分割输入，用 switch-case 进行命令分派</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5-%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E8%AF%81">5. 测试与验证</h2>
+<p>使用批量命令文件进行了全面测试：</p>
+<h3 id="%E6%B5%8B%E8%AF%95%E8%A6%86%E7%9B%96">测试覆盖</h3>
+<table>
+<thead>
+<tr>
+<th>测试文件</th>
+<th>测试内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>test01_basic.txt</td>
+<td>基本 CRUD 操作</td>
+</tr>
+<tr>
+<td>test02_errors.txt</td>
+<td>错误处理和边界情况</td>
+</tr>
+<tr>
+<td>test03_overlap.txt</td>
+<td>时间重叠检测</td>
+</tr>
+<tr>
+<td>test04_delete_clear.txt</td>
+<td>删除和清除操作</td>
+</tr>
+<tr>
+<td>test05_complex.txt</td>
+<td>多用户复杂场景</td>
+</tr>
+</tbody>
+</table>
+<h3 id="%E9%AA%8C%E8%AF%81%E7%BB%93%E6%9E%9C">验证结果</h3>
+<p>所有测试用例都成功通过，证明了：</p>
+<ul>
+<li>正确的用户注册和身份验证</li>
+<li>正确的会议创建和查询</li>
+<li>准确的重叠检测</li>
+<li>正确的删除语义</li>
+<li>健壮的错误处理</li>
+</ul>
+<h2 id="%E6%AD%A4%E5%A4%84%E8%AF%A6%E8%A7%81-testmd">此处详见 <code>test.md</code>。</h2>
+<h2 id="6-%E5%AD%A6%E4%B9%A0%E6%94%B6%E8%8E%B7">6. 学习收获</h2>
+<p>通过本次作业，我获得了：</p>
+<h3 id="a-%E9%9D%A2%E5%90%91%E5%AF%B9%E8%B1%A1%E7%BC%96%E7%A8%8B">a) 面向对象编程</h3>
+<ul>
+<li>对封装和抽象的更深入理解</li>
+<li>继承和多态的实际应用经验</li>
+<li>正确的类设计的重要性</li>
+</ul>
+<h3 id="b-%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84">b) 软件架构</h3>
+<ul>
+<li>对多层架构的理解</li>
+<li>关注点分离的重要性</li>
+<li>设计模式的价值</li>
+</ul>
+<h3 id="c-%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86">c) 异常处理</h3>
+<ul>
+<li>设计自定义异常层次结构</li>
+<li>将正常流程与错误处理分离</li>
+<li>提供有意义的错误信息</li>
+</ul>
+<h3 id="d-java-%E7%94%9F%E6%80%81%E7%B3%BB%E7%BB%9F">d) Java 生态系统</h3>
+<ul>
+<li>使用 Java 集合（Map、List）</li>
+<li>使用 <code>SimpleDateFormat</code> 进行日期处理</li>
+<li>编写 Javadoc 文档</li>
+</ul>
+<h3 id="e-%E6%B5%8B%E8%AF%95%E6%96%B9%E6%B3%95">e) 测试方法</h3>
+<ul>
+<li>设计全面的测试用例</li>
+<li>使用批量文件进行回归测试</li>
+<li>边界情况测试的重要性</li>
+</ul>
+<hr>
+<h2 id="7-%E6%9C%AA%E6%9D%A5%E6%94%B9%E8%BF%9B%E6%96%B9%E5%90%91">7. 未来改进方向</h2>
+<p>系统的潜在增强功能：</p>
+<ol>
+<li><strong>持久化</strong>：添加数据库支持实现长期存储</li>
+<li><strong>用户界面</strong>：实现图形用户界面版本</li>
+<li><strong>通知功能</strong>：添加邮件或应用内提醒</li>
+<li><strong>周期性会议</strong>：支持周期性会议模式</li>
+<li><strong>会议分类</strong>：按类型标记/分组会议</li>
+<li><strong>高级查询</strong>：按标题、参与者等搜索</li>
+<li><strong>并发支持</strong>：支持多个同时操作的用户</li>
+<li><strong>导入导出</strong>：支持导出会议到日历格式</li>
+<li><strong>历史记录</strong>：跟踪会议变更和取消</li>
+<li><strong>统计分析</strong>：会议频率、时长等报告</li>
+</ol>
+<hr>
+<h2 id="8-%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE">8. 参考文献</h2>
+<ul>
+<li><a href="https://www.oracle.com/java/technologies/javase/codeconventions-contents.html">Java 编码规范</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Design_Patterns">设计模式：可复用面向对象软件的基础</a> (Gamma, Helm, Johnson, Vlissides) - &quot;四人帮&quot; 书籍</li>
+<li><a href="https://www.oreilly.com/library/view/effective-java/9780134686097/">Effective Java</a> (Joshua Bloch)</li>
+<li><a href="https://docs.oracle.com/javase/">Oracle Java 文档</a></li>
+</ul>
+<hr>
+<h2 id="%E6%96%87%E4%BB%B6%E7%BB%84%E7%BB%87">文件组织</h2>
+<pre class="hljs"><code><div>lab2/
+├── src/                    # 源代码
+│   └── agenda/
+│       ├── AgendaApp.java
+│       ├── AgendaService.java
+│       ├── User.java
+│       ├── Meeting.java
+│       └── exception/
+│           ├── AgendaException.java
+│           ├── UserExistsException.java
+│           ├── UserNotFoundException.java
+│           ├── PasswordIncorrectException.java
+│           ├── MeetingOverlapException.java
+│           └── InvalidMeetingException.java
+├── bin/                    # 编译后的 .class 文件
+├── doc/                    # javadoc 生成的 HTML
+├── images/                 # 图片（类图、测试截图）
+├── testcases/              # 测试用例
+│   ├── test01_basic.txt
+│   ├── test02_errors.txt
+│   ├── test03_overlap.txt
+│   ├── test04_delete_clear.txt
+│   └── test05_complex.txt
+├── build.bat              # 编译脚本
+├── agenda.bat             # 运行脚本
+├── design.md              # 设计文档
+├── test.md                # 测试文档
+└── readme.md              # 本文件
+</div></code></pre>
+<hr>
+<h2 id="%E7%BC%96%E8%AF%91%E4%B8%8E%E8%BF%90%E8%A1%8C%E8%AF%B4%E6%98%8E">编译与运行说明</h2>
+<h3 id="%E7%BC%96%E8%AF%91">编译</h3>
+<pre class="hljs"><code><div>build.bat
+</div></code></pre>
+<h3 id="%E8%BF%90%E8%A1%8C">运行</h3>
+<pre class="hljs"><code><div>agenda.bat
+</div></code></pre>
+<h3 id="%E7%94%9F%E6%88%90%E6%96%87%E6%A1%A3">生成文档</h3>
+<pre class="hljs"><code><div>javadoc -d doc -sourcepath src -encoding UTF-8 agenda
+</div></code></pre>
+<hr>
+
+</body>
+</html>

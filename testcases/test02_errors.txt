@@ -1,0 +1,23 @@
+# Test Case 2: Error Handling
+# This test case tests error conditions and exception handling
+
+# Try to register duplicate user
+register Alice password123
+register Alice differentpass
+
+# Try to add meeting with non-existent user
+register TestUser testpass
+add TestUser testpass NonExistent "2024-03-20 09:00" "2024-03-20 10:00" TestMeeting
+
+# Try to add meeting with invalid password
+register UserA passA
+add UserA wrongPass UserB "2024-03-20 09:00" "2024-03-20 10:00" Test
+
+# Try to add meeting with invalid date format
+register UserC passC
+add UserC passC UserD "2024/03/20 09:00" "2024-03-20 10:00" Test
+
+# Try to add meeting with end time before start time
+register UserE passE
+register UserF passF
+add UserE passE UserF "2024-03-20 10:00" "2024-03-20 09:00" TimeTravel

@@ -1,0 +1,20 @@
+# Test Case 1: Basic User Registration and Meeting Operations
+# This test case covers basic functionality: register users, add meetings, query meetings
+
+# Register users
+register Alice password123
+register Bob password456
+
+# Add meetings
+add Alice password123 Bob "2024-03-20 09:00" "2024-03-20 10:00" ProjectDiscussion
+add Alice password123 Bob "2024-03-20 14:00" "2024-03-20 15:00" CodeReview
+add Bob password456 Alice "2024-03-21 10:00" "2024-03-21 11:00" PlanningMeeting
+
+# Query Alice's meetings for March 20
+query Alice password123 "2024-03-20 00:00" "2024-03-20 23:59"
+
+# Query Bob's meetings for March 21
+query Bob password456 "2024-03-21 00:00" "2024-03-21 23:59"
+
+# Query all meetings for Alice
+query Alice password123 "2024-03-19 00:00" "2024-03-22 23:59"

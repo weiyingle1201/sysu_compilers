@@ -1,0 +1,34 @@
+# Test Case 4: Delete and Clear Operations
+# This test case tests delete and clear meeting functionality
+
+# Setup: Register users and add meetings
+register Admin admin123
+register Worker worker456
+register Manager manager789
+
+# Add meetings
+add Admin admin123 Worker "2024-03-20 09:00" "2024-03-20 10:00" TeamStandup
+add Admin admin123 Manager "2024-03-20 11:00" "2024-03-20 12:00" BudgetReview
+add Worker worker456 Admin "2024-03-21 09:00" "2024-03-21 10:00" OneOnOne
+add Manager manager789 Admin "2024-03-22 14:00" "2024-03-22 15:00" Strategy
+
+# Query all meetings for Admin
+query Admin admin123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Delete a meeting
+delete Admin admin123 TeamStandup
+
+# Query again to verify deletion
+query Admin admin123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Try to delete non-existent meeting
+delete Admin admin123 NonExistent
+
+# Clear all meetings for Admin
+clear Admin admin123
+
+# Query Admin's meetings (should be empty)
+query Admin admin123 "2024-03-19 00:00" "2024-03-23 23:59"
+
+# Verify meetings with other users still exist
+query Worker worker456 "2024-03-19 00:00" "2024-03-23 23:59"

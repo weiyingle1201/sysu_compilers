@@ -4,9 +4,9 @@
 
 | 项目 | 内容 |
 |------|------|
-| 姓名 | [韦颖乐] |
-| 学号 | [23336240] |
-| 邮箱 | [1159832349@qq.com] |
+| 姓名 | 韦颖乐 |
+| 学号 | 23336240 |
+| 邮箱 | 1159832349@qq.com |
 
 ## 课程信息
 
@@ -65,12 +65,12 @@ AgendaException（基类）
 ```
 
 ### 已实现的功能
-- ✅ 带重复检测的用户注册
-- ✅ 带时间重叠检测的会议创建
-- ✅ 按时间区间查询会议
-- ✅ 删除单个会议
-- ✅ 批量清除会议
-- ✅ 从文件执行批量命令
+- 带重复检测的用户注册
+- 带时间重叠检测的会议创建
+- 按时间区间查询会议
+- 删除单个会议
+- 批量清除会议
+- 从文件执行批量命令
 
 ---
 
@@ -131,7 +131,7 @@ AgendaException（基类）
 - 正确的删除语义
 - 健壮的错误处理
 
-此处详见 `test.md`。
+
 ---
 
 ## 6. 学习收获
@@ -185,7 +185,6 @@ AgendaException（基类）
 ## 8. 参考文献
 
 - [Java 编码规范](https://www.oracle.com/java/technologies/javase/codeconventions-contents.html)
-- [设计模式：可复用面向对象软件的基础](https://en.wikipedia.org/wiki/Design_Patterns) (Gamma, Helm, Johnson, Vlissides) - "四人帮" 书籍
 - [Effective Java](https://www.oreilly.com/library/view/effective-java/9780134686097/) (Joshua Bloch)
 - [Oracle Java 文档](https://docs.oracle.com/javase/)
 

@@ -162,11 +162,10 @@ public class User {
     }
 
     /**
-     * Checks if this user is available for a meeting in the given time interval.
+     * Checks if this user is available for a meeting.
      * A user is available if they have no overlapping meetings.
      *
-     * @param startTime the start time to check
-     * @param endTime the end time to check
+     * @param newMeeting the meeting to check availability for
      * @return true if the user is available, false if there's a conflict
      */
     public boolean isAvailable(Meeting newMeeting) {

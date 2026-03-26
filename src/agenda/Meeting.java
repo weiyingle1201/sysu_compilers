@@ -26,7 +26,7 @@ public class Meeting implements Comparable<Meeting> {
      * @param startTime the start time of the meeting
      * @param endTime the end time of the meeting
      * @param title the title or label of the meeting
-     * @throws InvalidMeetingException if startTime is after endTime
+     * @throws IllegalArgumentException if startTime is after endTime
      */
     public Meeting(String sponsor, String other, Date startTime, Date endTime, String title) {
         if (startTime.after(endTime)) {
